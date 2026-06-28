@@ -1,4 +1,26 @@
-.venv/
+# Python
 __pycache__/
 *.pyc
+
+# Virtual Environment
+.venv/
+venv/
+
+# Environment variables
 .env
+
+# VS Code
+.vscode/
+
+# Python cache
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# ADK generated files
+.adk/
+*.db

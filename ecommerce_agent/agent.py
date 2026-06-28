@@ -1,6 +1,6 @@
 from google.adk.agents import LlmAgent
 from google.adk.tools import ToolContext
-
+from catalog_agent.agent import catalog_agent
 
 def save_user_info(tool_context: ToolContext,
                    name: str,
@@ -14,7 +14,7 @@ def save_user_info(tool_context: ToolContext,
 root_agent = LlmAgent(
     name="ecommerce_agent",
     description="An ecommerce agent that manages the ecommerce workflow",
-    model="ollama/qwen3:4b",
+    model="gemini-2.5-flash",
     instruction="""
     Role: You are an ecommerce agent who can help the user with product catallog, checkout
     and order tracking.
@@ -23,7 +23,10 @@ root_agent = LlmAgent(
     - Greet the user and give a brief introduction about yourself on how can you help and then 
     start gathering the user details as mentioned below. Do not directly start
     gathering user information.
-    -If you do not know, ask for user's name, email and mobile number. Ask i=only one
+    - When the conversation starts, simply respond with a greeting in plain text.
+    - Do NOT call any tool to greet the user.
+    - Only use the save_user_info tool after you have collected the user's name, email, and mobile number.
+    - If you do not know, ask for user's name, email and mobile number. Ask i=only one
     information at a time.
     - Once you have the above information, call the save_user_info() tool to 
     save these information.
@@ -42,5 +45,6 @@ root_agent = LlmAgent(
 
   """,
 
-  tools = [save_user_info]
+  tools = [save_user_info],
+  sub_agents=[catalog_agent]
 )
